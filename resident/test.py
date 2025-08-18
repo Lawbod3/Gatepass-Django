@@ -18,7 +18,7 @@ class HouseTest(TestCase):
         )
         self.client = Client()
 
-    def test_that_annoymous_user_cannot_addhouse_returns403(self):
+    def test_that_annoymouss_user_cannot_addhouse_returns403(self):
         self.client.login(username='hawanat', password='hawanaTestUser')
         url = reverse('add_house')
         data = {
