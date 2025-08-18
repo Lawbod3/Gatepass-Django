@@ -1,6 +1,6 @@
 from django.contrib.auth.models import AbstractUser
 from django.db import models
-from . utility import generate_code
+from .utility import generate_code
 
 
 
@@ -20,7 +20,7 @@ class User(AbstractUser):
 class House(models.Model):
     house_number = models.PositiveIntegerField(unique=True)
     address = models.CharField(max_length=255, blank=False, null=False)
-    resident = models.ForeignKey(User, on_delete=models.PROTECT)
+    user = models.ForeignKey(User, on_delete=models.PROTECT)
 
 class Invite(models.Model):
     code = models.CharField(max_length=10, unique=True, default=generate_code)
